@@ -1,0 +1,99 @@
+# The ascended flight ring in a Curios or Accessories slot: creative flight, gliding, rockets, take off, the config.
+
+until chunks
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd tp @a 0.5 -60 0.5 -90 0
+cmd gamemode survival @a
+java config ring on
+java config ring_creative yes
+until still
+java may_fly no
+java ring_recipe yes
+
+java equip ring
+wait 30
+java wearing yes
+java may_fly yes
+java told on 256
+
+# no fall damage
+cmd effect give @a minecraft:instant_health 1 5
+cmd tp @a 0.5 -20 0.5 -90 0
+wait 5
+until still
+wait 10
+java health 20
+
+# gliding without an elytra: jump in the air
+java config ring_creative no
+wait 30
+java may_fly no
+cmd tp @a 0.5 60 0.5 -90 0
+wait 20
+hold jump 2
+wait 10
+java gliding yes
+look -90 -20
+java rockets no
+hold forward 60
+hold sprint 60
+wait 10
+java rockets yes
+wait 20
+java speed 1.0
+shot gliding
+wait 40
+
+# flying into a wall
+cmd fill 40 0 -8 40 120 8 minecraft:stone
+cmd tp @a 20.5 60 0.5 -90 0
+wait 5
+look -90 0
+hold forward 60
+hold sprint 60
+wait 40
+java health 20
+cmd fill 40 0 -8 40 120 8 minecraft:air
+
+# landing ends it
+cmd tp @a 0.5 -55 0.5 -90 0
+until still
+wait 20
+java gliding no
+
+# take off from the ground
+java config ring_creative yes
+wait 30
+look -90 -30
+java simple_take_off_key
+press key.take_off
+wait 10
+java gliding yes
+wait 5
+shot take_off
+
+cmd tp @a 0.5 -60 0.5 -90 0
+until still
+
+# the ring off in the config
+java config ring off
+wait 30
+java may_fly no
+java told off 256
+java tooltip ring
+cmd reload
+wait 60
+java ring_recipe no
+java config ring on
+cmd reload
+wait 60
+java ring_recipe yes
+java may_fly yes
+
+# taken off
+java equip none
+wait 20
+java wearing no
+java may_fly no
+logged director_ran /\[playtest\] finished/

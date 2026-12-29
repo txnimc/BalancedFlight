@@ -1,16 +1,12 @@
 {
   "required": true,
-  "package": "com.vice.balancedflight.mixins",
-  "compatibilityLevel": "JAVA_8",
-  "refmap": "balancedflight.refmap.json",
-  "plugin": "com.vice.balancedflight.mixins.BalancedFlightMixinPlugin",
-  "mixins": [
-    "ElytraServerMixin",
-    "ElytraUpdateMixin"
-  ],
-  "client": [
-    "ElytraRocketShiftKeyMixin",
-    "ElytraMixin"
-  ],
-  "minVersion": "0.8"
+  "minVersion": "0.8",
+  "package": "com.vice.balancedflight.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

@@ -1,0 +1,22 @@
+{
+  "block.balancedflight.flight_anchor": "Flight Anchor",
+  "item.balancedflight.ascended_flight_ring": "Ascended Flight Ring",
+  "itemGroup.balancedflight.base": "Create: Balanced Flight",
+  "curios.identifier.flight_ring": "Flight Ring",
+  "key.category.balancedflight": "Create: Balanced Flight",
+  "key.take_off": "Elytra Take Off",
+  "tooltip.balancedflight.flight_anchor": "Lets you fly around it. The faster it turns, the further you can go.",
+  "tooltip.balancedflight.flight_anchor.dimensions": "Only works in: %s",
+  "tooltip.balancedflight.dimension.overworld": "the Overworld",
+  "tooltip.balancedflight.dimension.the_nether": "the Nether",
+  "tooltip.balancedflight.dimension.the_end": "the End",
+  "tooltip.balancedflight.ascended_flight_ring": "An incredibly dense golden ring. Despite its weight, it lets you fly anywhere.",
+  "tooltip.balancedflight.ascended_flight_ring.disabled": "Turned off in the config.",
+  "tooltip.balancedflight.ascended_flight_ring.no_slot": "Does nothing without Curios or Accessories to wear it with.",
+  "balancedflight.ponder.flight_anchor.header": "Powered flight with Rotational Force",
+  "balancedflight.ponder.flight_anchor.text_1": "The flight anchor requires an immense amount of power to operate.",
+  "balancedflight.ponder.flight_anchor.text_2": "For each RPM, you will be able to fly one block around the anchor.",
+  "balancedflight.ponder.flight_anchor.text_3": "Higher speeds cover a much higher surface area.",
+  "balancedflight.ponder.tag.flight_anchor": "Flight Anchor",
+  "balancedflight.ponder.tag.flight_anchor.description": "Powered flight with Rotational Force"
+}

@@ -1,0 +1,49 @@
+# Sable / Create Aeronautics: an anchor on a ship gives flight where the ship is. 1.21.1 only. Run with --fresh.
+
+until chunks
+java mod_present sable
+java mod_present aeronautics
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd tp @a 0.5 -60 0.5 -90 0
+cmd gamemode survival @a
+until still
+
+cmd fill 5 -57 -2 9 -57 2 minecraft:oak_planks
+cmd setblock 6 -56 0 balancedflight:flight_anchor[facing=north]
+cmd setblock 7 -56 0 create:creative_motor[facing=west]{ScrollValue:32}
+until java may_fly yes within 200
+java anchor 6 -56 0 on
+cmd sable assemble area 5 -57 -2 9 -56 2
+cmd sable paused true
+check moved_into_ship execute unless block 6 -56 0 balancedflight:flight_anchor
+wait 60
+java may_fly yes
+look -90 -10
+wait 5
+shot ship
+
+# 50 blocks away: flight goes with it
+cmd sable physics translation @e set 50 -50 0
+wait 60
+java may_fly no
+cmd tp @a 40 -60 0.5 -90 -20
+wait 60
+java may_fly yes
+java ship_beam
+shot ship_moved
+
+# tilted
+cmd sable physics rotation @e set axis 0 0 1 30
+wait 40
+java may_fly yes
+shot ship_tilted
+look -90 -80
+wait 10
+shot ship_beam_only
+
+# and from where the blocks are really stored, nothing
+cmd tp @a -100 -60 0.5 -90 0
+wait 40
+java may_fly no
+logged director_ran /\[playtest\] finished/

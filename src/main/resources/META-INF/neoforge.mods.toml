@@ -1,0 +1,58 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "${license}"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "${author}"
+displayURL = "${homepage}"
+${icon_key} = "assets/balancedflight/icon.png"
+description = '''${description}'''
+
+[[mixins]]
+config = "balancedflight.mixins.json"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${mc},${mc_next})"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${id}]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.10,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${id}]]
+modId = "geckolib"
+type = "required"
+versionRange = "[4.7,5)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${id}]]
+modId = "curios"
+type = "optional"
+versionRange = "[9,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${id}]]
+modId = "accessories"
+type = "optional"
+versionRange = "[1.1.0-beta,)"
+ordering = "NONE"
+side = "BOTH"
+
+# With Create Aeronautics: anchors work on its ships
+[[dependencies.${id}]]
+modId = "sable"
+type = "optional"
+versionRange = "[2,)"
+ordering = "NONE"
+side = "BOTH"

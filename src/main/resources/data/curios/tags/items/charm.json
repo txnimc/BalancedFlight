@@ -1,4 +1,6 @@
 {
   "replace": false,
-  "values": ["balancedflight:ascended_flight_ring"]
+  "values": [
+    "balancedflight:ascended_flight_ring"
+  ]
 }

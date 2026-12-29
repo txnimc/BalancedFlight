@@ -1,0 +1,140 @@
+# The flight anchor: power, range, stress, landing, beam. Run with --fresh.
+# The player stands at 0 -60 0, the anchor at 6 -60 0 with a creative motor behind it (axis x).
+
+until chunks
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd tp @a 0.5 -60 0.5 -90 0
+cmd gamemode survival @a
+java config stress 256
+java config anchor_elytra no
+java config ring on
+until still
+java may_fly no
+
+# too slow: 16 RPM
+cmd setblock 6 -60 0 balancedflight:flight_anchor[facing=north]
+cmd setblock 7 -60 0 create:creative_motor[facing=west]{ScrollValue:16}
+wait 60
+java anchor 6 -60 0 off
+java may_fly no
+shot anchor_idle
+
+# 64 RPM: flight up to 64 blocks away
+cmd setblock 7 -60 0 minecraft:air
+cmd setblock 7 -60 0 create:creative_motor[facing=west]{ScrollValue:64}
+until java anchor 6 -60 0 on within 200
+java anchor 6 -60 0 on
+wait 5
+java may_fly yes
+java stress 6 -60 0 16384
+shot anchor_running
+look -90 -35
+wait 5
+shot beam
+cmd tp @a -50 -60 0.5 -90 0
+wait 40
+java may_fly yes
+shot beam_far
+cmd tp @a -60 -60 0.5 -90 0
+wait 40
+java may_fly no
+check no_effect_when_walking execute unless entity @a[nbt={active_effects:[{}]}]
+
+# the config is followed while it runs
+cmd tp @a 0.5 -60 0.5 -90 0
+java config stress 100
+wait 40
+java stress 6 -60 0 6400
+java told on 100
+java config stress 256
+wait 40
+java stress 6 -60 0 16384
+
+# no fall damage near it
+cmd effect give @a minecraft:instant_health 1 5
+cmd tp @a 0.5 -30 0.5 -90 0
+wait 5
+until still
+wait 10
+java health 20
+
+# flying out of range: slow falling, and flight is over
+cmd tp @a 0.5 -45 0.5 -90 0
+java start_flying
+wait 10
+java flying yes
+cmd tp @a -100 -45 0.5 -90 0
+until java may_fly no within 100
+java flying no
+java may_fly no
+[>=1.21] check slow_falling execute if entity @a[nbt={active_effects:[{id:"minecraft:slow_falling"}]}]
+[<1.21] check slow_falling execute if entity @a[nbt={ActiveEffects:[{Id:28}]}]
+until still
+cmd effect clear @a
+
+# flight of another mod stays when this one is out of range
+cmd tp @a 0.5 -60 0.5 -90 0
+wait 20
+java other_mod_flight yes
+wait 5
+cmd tp @a -100 -60 0.5 -90 0
+wait 20
+[>=1.21] java may_fly yes
+java other_mod_flight no
+wait 5
+java may_fly no
+
+# other dimensions: the anchor in the Overworld does nothing in the Nether
+cmd tp @a 0.5 -60 0.5 -90 0
+wait 20
+java may_fly yes
+cmd execute in minecraft:the_nether run forceload add 0 0
+wait 40
+cmd execute in minecraft:the_nether run fill -2 99 -2 2 104 2 minecraft:stone hollow
+cmd execute in minecraft:the_nether as @a run tp @s 0.5 100 0.5
+wait 60
+java may_fly no
+cmd execute in minecraft:the_nether run forceload remove 0 0
+cmd execute in minecraft:overworld as @a run tp @s 0.5 -60 0.5 -90 0
+wait 60
+java may_fly yes
+
+# coloured glass, and a roof
+cmd setblock 6 -55 0 minecraft:red_stained_glass
+cmd setblock 6 -50 0 minecraft:blue_stained_glass
+wait 60
+look -90 -35
+wait 5
+shot beam_coloured
+cmd setblock 6 -52 0 minecraft:stone
+wait 60
+shot beam_blocked
+cmd setblock 6 -52 0 minecraft:air
+cmd setblock 6 -50 0 minecraft:air
+cmd setblock 6 -55 0 minecraft:air
+
+# broken: flight ends
+cmd setblock 6 -60 0 minecraft:air
+wait 20
+java may_fly no
+
+# the item, in the hotbar and in the hand
+cmd give @a balancedflight:flight_anchor
+cmd give @a balancedflight:ascended_flight_ring
+cmd give @a create:shaft
+slot 1
+look -90 0
+wait 30
+shot item
+java tooltip anchor
+java tooltip ring
+java anchor_recipe yes
+java ponder
+wait 60
+shot ponder_1
+wait 120
+shot ponder_2
+close
+logged director_ran /\[playtest\] finished/

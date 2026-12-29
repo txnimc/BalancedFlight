@@ -1,0 +1,26 @@
+{
+  "tiers": {
+    "quick": [
+      {"targets": ["1.21.1-neoforge"], "mode": "server", "script": "server/smoke.txt"}
+    ],
+    "servers": [
+      {"targets": "all", "mode": "server", "script": "server/smoke.txt"}
+    ],
+    "looks": [
+      {"targets": "all", "mode": "client", "script": "client/anchor.txt", "fresh": true, "timeout": 300},
+      {"targets": ["1.21.1-neoforge"], "mode": "client", "script": "client/ship.txt", "fresh": true, "timeout": 300}
+    ],
+    "features": [
+      {"targets": "all", "mode": "client", "script": "client/anchor.txt", "fresh": true, "timeout": 300},
+      {"targets": "all", "mode": "client", "script": "client/ring.txt", "fresh": true, "timeout": 300},
+      {"targets": ["1.21.1-neoforge"], "mode": "client", "script": "client/ship.txt", "fresh": true, "timeout": 300}
+    ],
+    "full": [
+      {"targets": "all", "mode": "server", "script": "server/smoke.txt"},
+      {"targets": "all", "mode": "client", "script": "client/smoke.txt"},
+      {"targets": "all", "mode": "client", "script": "client/anchor.txt", "fresh": true, "timeout": 300},
+      {"targets": "all", "mode": "client", "script": "client/ring.txt", "fresh": true, "timeout": 300},
+      {"targets": ["1.21.1-neoforge"], "mode": "client", "script": "client/ship.txt", "fresh": true, "timeout": 300}
+    ]
+  }
+}

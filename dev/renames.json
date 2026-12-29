@@ -1,0 +1,42 @@
+[
+  {
+    "from": "net.neoforged.neoforge.common.ModConfigSpec",
+    "to": "net.minecraftforge.common.ForgeConfigSpec",
+    "when": "<1.21"
+  },
+  {
+    "from": "ModConfigSpec",
+    "to": "ForgeConfigSpec",
+    "when": "<1.21"
+  },
+  {
+    "from": "ResourceLocation.fromNamespaceAndPath(",
+    "to": "new ResourceLocation(",
+    "when": "<1.21"
+  },
+  {
+    "from": "software.bernie.geckolib.animatable.GeoAnimatable",
+    "to": "software.bernie.geckolib.core.animatable.GeoAnimatable",
+    "when": "<1.21"
+  },
+  {
+    "from": "software.bernie.geckolib.animatable.instance.AnimatableInstanceCache",
+    "to": "software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache",
+    "when": "<1.21"
+  },
+  {
+    "from": "software.bernie.geckolib.animation.",
+    "to": "software.bernie.geckolib.core.animation.",
+    "when": "<1.21"
+  },
+  {
+    "from": "net.neoforged.neoforge.client.",
+    "to": "net.minecraftforge.client.",
+    "when": "<1.21"
+  },
+  {
+    "from": "net.neoforged.api.distmarker.",
+    "to": "net.minecraftforge.api.distmarker.",
+    "when": "<1.21"
+  }
+]

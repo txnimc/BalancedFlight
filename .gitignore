@@ -1,23 +1,20 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
-
-# idea
-out
-*.ipr
-*.iws
+.gradle/
+build/
+buildSrc/.gradle/
+buildSrc/build/
+versions/*/build/
+versions/*/run/
+dist/
+dev/playtest/out/
+.kotlin/
+.idea/
 *.iml
-.idea
-
-# gradle
-build
-.gradle
-
-# other
-eclipse
-run
-runs
+.vscode/
+__pycache__/
+*.hprof
+/run/
+out/
+.DS_Store
+Thumbs.db
+# release jars copied here for local use
+/libs/

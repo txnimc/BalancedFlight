@@ -1,0 +1,16 @@
+# Without Curios and Accessories: the ring is disabled, the anchor works. Run with PLAYTEST_GRADLE="gradlew -Pdeps.dev_mods=" and --fresh.
+
+until chunks
+java mod_absent curios
+java mod_absent accessories
+java config ring on
+wait 30
+java told off 256
+java ring_recipe no
+java anchor_recipe yes
+java tooltip ring
+cmd gamemode survival @a
+cmd give @a balancedflight:ascended_flight_ring
+wait 20
+java may_fly no
+logged director_ran /\[playtest\] finished/
