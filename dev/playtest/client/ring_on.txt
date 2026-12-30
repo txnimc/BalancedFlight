@@ -1,0 +1,16 @@
+# The ring turned on in the config file before the game starts: "Enable Ascended Flight Ring" = true. Needs Curios.
+
+until chunks
+cmd gamemode survival @a
+java ring_recipe yes
+java ring_slot yes
+press key.curios.open.desc
+wait 20
+shot slot
+close
+java equip ring
+wait 30
+java wearing yes
+java may_fly yes
+java equip none
+logged director_ran /\[playtest\] finished/

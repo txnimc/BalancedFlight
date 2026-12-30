@@ -9,7 +9,7 @@ cmd tp @a 0.5 -60 0.5 -90 0
 cmd gamemode survival @a
 java config stress 256
 java config anchor_elytra no
-java config ring on
+java config ring off
 until still
 java may_fly no
 
@@ -47,7 +47,7 @@ cmd tp @a 0.5 -60 0.5 -90 0
 java config stress 100
 wait 40
 java stress 6 -60 0 6400
-java told on 100
+java told off 100
 java config stress 256
 wait 40
 java stress 6 -60 0 16384

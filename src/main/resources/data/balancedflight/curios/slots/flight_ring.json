@@ -1,4 +1,14 @@
 {
+  "conditions": [
+    {
+      "type": "balancedflight:flight_ring_enabled"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "balancedflight:flight_ring_enabled"
+    }
+  ],
   "order": 165,
   "icon": "curios:slot/empty_ring_slot",
   "validators": [

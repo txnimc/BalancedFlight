@@ -23,26 +23,26 @@ side = "BOTH"
 modId = "create"
 mandatory = true
 versionRange = "[6.0.8,)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${id}]]
 modId = "geckolib"
 mandatory = true
 versionRange = "[4.4,5)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${id}]]
 modId = "curios"
 mandatory = false
 versionRange = "[5.7,)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${id}]]
 modId = "accessories"
 mandatory = false
 versionRange = "[1.0.0-beta,)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"

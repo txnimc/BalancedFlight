@@ -7,6 +7,12 @@ cmd tp @a 0.5 -60 0.5 -90 0
 cmd gamemode survival @a
 java config ring on
 java config ring_creative yes
+java config ring_elytra yes
+java config take_off yes
+java config free_rockets yes
+java config no_elytra_damage yes
+cmd reload
+wait 60
 until still
 java may_fly no
 java ring_recipe yes
@@ -89,6 +95,10 @@ java config ring on
 cmd reload
 wait 60
 java ring_recipe yes
+# its slot was gone for a moment, so Curios gave the ring back
+java wearing no
+java equip ring
+wait 30
 java may_fly yes
 
 # taken off

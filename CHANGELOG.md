@@ -5,8 +5,9 @@
 - Update to Create 6 on 1.20.1 (Forge), and port to 1.21.1 (NeoForge)
 - Modernize on new template
 - Support for Create Aeronautics and Sable: a Flight Anchor on a ship lets you fly around the ship
-- Curios is now optional, Accessories works too. Without either of them the Ascended Flight Ring is disabled
-- New config option to disable the Ascended Flight Ring
+- Curios is now optional, Accessories works too. The Ascended Flight Ring needs one of them
+- The Ascended Flight Ring is now off by default, turn it on in the config
+- Gliding without an elytra, take off, free rockets and no elytra damage are now off by default
 - New config option for how much SU the Flight Anchor uses
 - New config option for the dimensions the Flight Anchor works in
 - In multiplayer the server's config is used for everyone

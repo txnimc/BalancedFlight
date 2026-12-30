@@ -99,6 +99,10 @@ public final class Checks implements CheckSet {
             switch (args[0]) {
                 case "ring" -> BalancedFlightConfig.ENABLE_RING.set(yes(args[1]));
                 case "ring_creative" -> BalancedFlightConfig.RING_CREATIVE.set(yes(args[1]));
+                case "ring_elytra" -> BalancedFlightConfig.RING_ELYTRA.set(yes(args[1]));
+                case "take_off" -> BalancedFlightConfig.TAKE_OFF.set(yes(args[1]));
+                case "free_rockets" -> BalancedFlightConfig.FREE_ROCKETS.set(yes(args[1]));
+                case "no_elytra_damage" -> BalancedFlightConfig.NO_ELYTRA_DAMAGE.set(yes(args[1]));
                 case "anchor_elytra" -> BalancedFlightConfig.ANCHOR_ELYTRA.set(yes(args[1]));
                 case "stress" -> BalancedFlightConfig.ANCHOR_STRESS.set(Double.parseDouble(args[1]));
                 default -> {
@@ -113,6 +117,15 @@ public final class Checks implements CheckSet {
             FlightState state = FlightState.shown();
             return result(state.ringEnabled() == yes(args[0]) && state.anchorStress() == Double.parseDouble(args[1]), state.toString());
         });
+        // defaults: a new config file has only the anchor's own flight on
+        withServer("defaults", (player, arg) -> {
+            boolean off = !BalancedFlightConfig.ENABLE_RING.get() && !BalancedFlightConfig.RING_ELYTRA.get()
+                && !BalancedFlightConfig.ANCHOR_ELYTRA.get() && !BalancedFlightConfig.TAKE_OFF.get()
+                && !BalancedFlightConfig.FREE_ROCKETS.get() && !BalancedFlightConfig.NO_ELYTRA_DAMAGE.get();
+            return result(off && BalancedFlightConfig.ANCHOR_CREATIVE.get(), "ring and elytra settings off: " + off);
+        });
+        // ring_slot yes|no: whether players have the Curios slot for the ring
+        withServer("ring_slot", (player, arg) -> equal("ring slot", yes(arg), CuriosSlot.exists(player)));
         withServer("ring_recipe", (player, arg) -> {
             var id = net.minecraft.resources.ResourceLocation.tryParse("create:mechanical_crafting/ascended_flight_ring");
             boolean there = player.server.getRecipeManager().byKey(id).isPresent();
@@ -217,4 +230,11 @@ public final class Checks implements CheckSet {
         }
     }
     //?}
+
+    /** Only loaded when Curios is installed. */
+    private static final class CuriosSlot {
+        static boolean exists(net.minecraft.world.entity.player.Player player) {
+            return top.theillusivec4.curios.api.CuriosApi.getPlayerSlots(player).containsKey("flight_ring");
+        }
+    }
 }

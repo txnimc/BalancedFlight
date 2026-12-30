@@ -1,13 +1,16 @@
 # Create: Balanced Flight
 
-Powered creative flight around the Flight Anchor, a Create machine, and anywhere with the Ascended Flight Ring.
+Powered creative flight around the Flight Anchor, a Create machine that needs a lot of rotational force.
 
-- **Flight Anchor**: needs a lot of rotational force and lets everyone nearby fly, one block further for each RPM. By
-  default it only works in the Overworld. On a Create Aeronautics ship it follows the ship.
-- **Ascended Flight Ring**: creative flight and gliding without an elytra anywhere, worn with Curios or Accessories.
-  Without either of them it is disabled.
+- **Flight Anchor**: lets everyone nearby fly, one block further for each RPM. By default it only works in the
+  Overworld. On a Create Aeronautics ship it follows the ship.
+
+Off by default, for those who want them:
+
+- **Ascended Flight Ring**: creative flight anywhere, worn with Curios or Accessories. Without either of them it stays
+  disabled.
 - **Gliding**: jump in the air to glide, hold sprint and forward for free rockets, Ctrl + C to take off from the ground.
-  This comes with the ring, and near an anchor when that is turned on in the config. Normal elytras are not changed.
+  Each has its own option, for the ring and for the anchor. Normal elytras are not changed.
 
 Everything can be changed in `config/balanced_flight.toml`. In multiplayer the server's settings count.
 

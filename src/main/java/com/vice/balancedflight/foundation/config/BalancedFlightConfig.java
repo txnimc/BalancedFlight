@@ -36,12 +36,12 @@ public final class BalancedFlightConfig {
         b.comment("Balanced Flight Settings", "In multiplayer the server's settings are used.").push("Settings");
 
         b.push("Flight Options");
-        ENABLE_RING = b.comment("Turn this off to disable the Ascended Flight Ring: it can't be crafted and does nothing when worn.",
-                "The ring also needs Curios or Accessories, and is disabled when neither is installed.",
-                "The recipe follows after a restart or /reload.")
-            .define("Enable Ascended Flight Ring", true);
+        ENABLE_RING = b.comment("The Ascended Flight Ring lets you fly anywhere, without an anchor. While this is off it can't be crafted and does nothing when worn.",
+                "The ring also needs Curios or Accessories, and stays disabled when neither is installed.",
+                "The recipe and the Curios slot follow after a restart.")
+            .define("Enable Ascended Flight Ring", false);
         RING_CREATIVE = b.define("Ascended Ring Gives Unlimited Creative Flight (will fall back to Basic tier inside range)", true);
-        RING_ELYTRA = b.define("Ascended Ring Also Works As Elytra", true);
+        RING_ELYTRA = b.define("Ascended Ring Also Works As Elytra", false);
         ANCHOR_CREATIVE = b.define("Flight Anchor Gives Creative Flight", true);
         ANCHOR_ELYTRA = b.define("Flight Anchor Gives Elytra Flight", false);
         b.pop();
@@ -58,10 +58,10 @@ public final class BalancedFlightConfig {
         b.pop();
 
         b.push("Enhanced Elytra Mechanics");
-        NO_ELYTRA_DAMAGE = b.comment("These are about the elytra flight of the ring and the anchor. Other elytras are not changed.")
-            .define("Disable Elytra Damage", true);
-        TAKE_OFF = b.define("Enable Take Off Mechanic", true);
-        FREE_ROCKETS = b.define("Infinite Rockets", true);
+        NO_ELYTRA_DAMAGE = b.comment("These only do something while the ring or the anchor gives elytra flight (see Flight Options). Other elytras are not changed.")
+            .define("Disable Elytra Damage", false);
+        TAKE_OFF = b.define("Enable Take Off Mechanic", false);
+        FREE_ROCKETS = b.define("Infinite Rockets", false);
         b.pop();
 
         b.pop();

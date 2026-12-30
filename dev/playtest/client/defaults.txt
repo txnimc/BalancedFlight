@@ -1,0 +1,38 @@
+# A new config file: only the anchor gives flight, the ring and all elytra extras are off. Needs Curios.
+# Delete versions/<target>/run/config/balanced_flight.toml first, and run with --fresh.
+
+until chunks
+java defaults
+java told off 256
+java ring_recipe no
+java anchor_recipe yes
+java ring_slot no
+java tooltip ring
+cmd gamemode survival @a
+until still
+
+# near an anchor: creative flight, no gliding, and the take off key does nothing
+cmd setblock 6 -60 0 balancedflight:flight_anchor[facing=north]
+cmd setblock 7 -60 0 create:creative_motor[facing=west]{ScrollValue:64}
+until java may_fly yes within 200
+java simple_take_off_key
+press key.take_off
+wait 10
+java gliding no
+
+# turned on: the slot and the recipe come with a reload
+java config ring on
+cmd reload
+wait 60
+java ring_recipe yes
+java ring_slot yes
+press key.curios.open.desc
+wait 20
+shot slot_on
+close
+java config ring off
+cmd reload
+wait 60
+java ring_recipe no
+java ring_slot no
+logged director_ran /\[playtest\] finished/
